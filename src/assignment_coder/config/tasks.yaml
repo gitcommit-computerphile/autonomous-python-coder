@@ -1,0 +1,14 @@
+solve_coding_assignment:
+  description: >
+    You have received the following coding assignment:
+
+    {assignment}
+
+    Follow these steps:
+    1. Write a complete, working Python solution.
+    2. Execute the code using your code interpreter tool.
+    3. Return the code and the actual printed output.
+  expected_output: >
+    A Python code block with the solution, followed by the actual
+    output printed when the code was executed.
+  agent: python_coder
