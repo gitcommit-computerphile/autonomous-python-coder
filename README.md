@@ -6,7 +6,6 @@ A single CrewAI agent that turns a plain-English coding assignment into a workin
 
 One agent, one task, no handoffs. The agent (running on Groq's Llama 3.3 70B) writes the solution and executes it itself via CrewAI's code interpreter before replying, so it can't just print code and claim it works. Execution is sandboxed in Docker.
 
-No assignment given? It defaults to a Fibonacci example.
 
 ## Setup
 
