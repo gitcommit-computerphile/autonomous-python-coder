@@ -27,11 +27,7 @@ To use a different model, change `llm:` in `config/agents.yaml` and update `.env
 
 ## Running
 
-```bash
-crewai run
-```
-
-Or with your own assignment:
+Run with your own assignment:
 
 ```bash
 crewai run "check if a number is prime, test it on 2 through 50"
