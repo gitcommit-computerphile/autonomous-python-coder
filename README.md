@@ -1,54 +1,39 @@
-# AssignmentCoder Crew
+# Assignment Coder
 
-Welcome to the AssignmentCoder Crew project, powered by [crewAI](https://crewai.com). This template is designed to help you set up a multi-agent AI system with ease, leveraging the powerful and flexible framework provided by crewAI. Our goal is to enable your agents to collaborate effectively on complex tasks, maximizing their collective intelligence and capabilities.
+A single CrewAI agent that turns a plain-English coding assignment into a working Python solution, actually runs it in a Docker sandbox, and returns the code plus the real output.
 
-## Installation
+## How it works
 
-Ensure you have Python >=3.10 <3.14 installed on your system. This project uses [UV](https://docs.astral.sh/uv/) for dependency management and package handling, offering a seamless setup and execution experience.
+One agent, one task, no handoffs. The agent (running on Groq's Llama 3.3 70B) writes the solution and executes it itself via CrewAI's code interpreter before replying, so it can't just print code and claim it works. Execution is sandboxed in Docker.
 
-First, if you haven't already, install uv:
+No assignment given? It defaults to a Fibonacci example.
+
+## Setup
+
+Needs Python 3.10–3.13, [uv](https://docs.astral.sh/uv/), and Docker running.
 
 ```bash
 pip install uv
-```
-
-Next, navigate to your project directory and install the dependencies:
-
-(Optional) Lock the dependencies and install them by using the CLI command:
-```bash
 crewai install
 ```
-### Customizing
 
-**Add your `OPENAI_API_KEY` into the `.env` file**
+Add your key to `.env`:
 
-- Modify `src/assignment_coder/config/agents.yaml` to define your agents
-- Modify `src/assignment_coder/config/tasks.yaml` to define your tasks
-- Modify `src/assignment_coder/crew.py` to add your own logic, tools and specific args
-- Modify `src/assignment_coder/main.py` to add custom inputs for your agents and tasks
-
-## Running the Project
-
-To kickstart your crew of AI agents and begin task execution, run this from the root folder of your project:
-
-```bash
-$ crewai run
+```
+GROQ_API_KEY=your_key_here
+MODEL=groq/llama-3.3-70b-versatile
 ```
 
-This command initializes the assignment_coder Crew, assembling the agents and assigning them tasks as defined in your configuration.
+To use a different model, change `llm:` in `config/agents.yaml` and update `.env` accordingly.
 
-This example, unmodified, will run the create a `report.md` file with the output of a research on LLMs in the root folder.
+## Running
 
-## Understanding Your Crew
+```bash
+crewai run
+```
 
-The assignment_coder Crew is composed of multiple AI agents, each with unique roles, goals, and tools. These agents collaborate on a series of tasks, defined in `config/tasks.yaml`, leveraging their collective skills to achieve complex objectives. The `config/agents.yaml` file outlines the capabilities and configurations of each agent in your crew.
+Or with your own assignment:
 
-## Support
-
-For support, questions, or feedback regarding the AssignmentCoder Crew or crewAI.
-- Visit our [documentation](https://docs.crewai.com)
-- Reach out to us through our [GitHub repository](https://github.com/joaomdmoura/crewai)
-- [Join our Discord](https://discord.com/invite/X4JWnZnxPb)
-- [Chat with our docs](https://chatg.pt/DWjSBZn)
-
-Let's create wonders together with the power and simplicity of crewAI.
+```bash
+crewai run "check if a number is prime, test it on 2 through 50"
+```
